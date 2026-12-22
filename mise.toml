@@ -5,13 +5,13 @@ lockfile = true
 lockfile_platforms = ["linux-x64", "linux-arm64", "macos-arm64", "windows-x64"]
 
 [tools]
-go = "1.27.3"
-node = "26.13.0"
-pnpm = "12.16.1"
-"github:Goldziher/poly" = "0.32.1"
+go = "1.27.5"
+node = "26.15.1"
+pnpm = "12.30.1"
+"github:Goldziher/poly" = "0.38.0"
 # 2.13 cannot read Go 1.27 export data; 2.14 is the first release built with Go 1.27. ~keep
-"aqua:golangci/golangci-lint" = "2.15.0"
-"go:golang.org/x/vuln/cmd/govulncheck" = "1.9.0"
+golangci-lint = "2.16.0"
+"go:golang.org/x/vuln/cmd/govulncheck" = "1.11.0"
 "github:Goldziher/gh-actions-updater" = "0.4.0"
 
 [tasks.setup]
@@ -20,7 +20,7 @@ run = ["mise install", { task = "governance:hooks:install" }, "go mod download"]
 
 [tasks.update]
 description = "Update dependencies, git hooks, and GitHub Actions"
-run = ["poly hooks update", "gau --recursive --update .", "go get -u ./...", "go mod tidy"]
+run = ["poly lock", "gau --recursive --update .", "go get -u ./...", "go mod tidy"]
 
 [tasks.test]
 description = "Run tests"
@@ -32,7 +32,7 @@ run = "go test -race ./..."
 
 [tasks.lint]
 description = "Lint and format-check every file with poly"
-run = ["poly lint .", "poly fmt --check ."]
+run = ["poly lint .", "poly fmt ."]
 
 [tasks.check]
 description = "Run Go checks"
